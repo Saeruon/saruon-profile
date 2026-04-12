@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="km" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>សារ៉ួន មីគ្រួសារ | Marketplace</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">ស</div>
+        <div>
+          <h1>Saeruon Market</h1>
+          <p class="subtitle">Marketplace សម្រាប់ប្រើប្រាស់នៅកម្ពុជា</p>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <button id="langToggle" class="pill">English</button>
+        <button id="themeToggle" class="pill">🌙</button>
+        <button id="loginOpen" class="pill primary">ចូល / Register</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-card">
+        <div>
+          <p class="eyebrow">Marketplace Khmer</p>
+          <h2 id="heroTitle">រកទំនិញថ្មីៗ និងលក់សម្រួល</h2>
+          <p id="heroDesc">ស្វែងរកទំនិញថ្មីៗ និងទំនាក់ទំនងអ្នកលក់បានស្រួលក្នុងបរិយាកាសទាន់សម័យ។</p>
+          <div class="hero-actions">
+            <button id="showAddProduct" class="primary">បង្កើតផលិតផលថ្មី</button>
+            <button id="showAdmin" class="secondary">ផ្ទាំងគ្រប់គ្រង</button>
+          </div>
+        </div>
+        <div class="hero-image"></div>
+      </section>
+
+      <section class="search-block">
+        <div class="search-bar">
+          <input id="searchInput" type="text" placeholder="Search products..." />
+          <span>🔎</span>
+        </div>
+        <div class="category-list" id="categoryList"></div>
+      </section>
+
+      <section class="section-head">
+        <div>
+          <p class="eyebrow">Latest</p>
+          <h2 id="latestTitle">ផលិតផលថ្មីៗ</h2>
+        </div>
+        <p id="latestDesc">ជ្រើសរើសពីសៀវភៅផលិតផលរបស់យើង ទាំងអេឡិចត្រូនិច សម្លៀកបំពាក់ ឡាន និងម្ហូប។</p>
+      </section>
+
+      <section class="product-grid" id="productGrid"></section>
+
+      <section class="section-head">
+        <div>
+          <p class="eyebrow">Recommended</p>
+          <h2 id="recommendedTitle">ស្នើដោយ AI</h2>
+        </div>
+        <p id="recommendedDesc">ទំនិញដែលត្រូវបានជ្រើសរើសពីពេលនេះ។</p>
+      </section>
+      <section class="recommended-grid" id="recommendedGrid"></section>
+
+      <section class="contact-panel">
+        <h2 id="contactTitle">ទំនាក់ទំនងម្ចាស់វេបសាយ</h2>
+        <p id="contactDesc">ដើម្បីទទួលបានជំនួយឬព័ត៌មានលំអិតអំពី Marketplace</p>
+        <div class="contact-buttons">
+          <a href="https://t.me/saruon51" target="_blank" class="pill ghost">Telegram</a>
+          <a href="https://web.facebook.com/mrrpeach.yalliios.58/" target="_blank" class="pill ghost">Facebook</a>
+          <button class="pill ghost">Call (UI only)</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>
+        <h3>Saeruon Marketplace</h3>
+        <p>ប្រើប្រាស់សម្រាប់ទីផ្សារប្រកបដោយភាពទាន់សម័យនៅកម្ពុជា</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://web.facebook.com/mrrpeach.yalliios.58/" target="_blank">Facebook</a>
+        <a href="https://t.me/saruon51" target="_blank">Telegram</a>
+        <a href="https://www.tiktok.com/@pixismee" target="_blank">TikTok</a>
+      </div>
+    </footer>
+  </div>
+
+  <div class="drawer" id="productDrawer">
+    <div class="drawer-card">
+      <button class="drawer-close" id="closeDrawer">×</button>
+      <h2 id="drawerTitle">Add New Product</h2>
+      <form id="productForm" class="form-grid">
+        <label>
+          <span>Product Name</span>
+          <input id="productName" type="text" required placeholder="Example: iPhone 13" />
+        </label>
+        <label>
+          <span>Price (USD)</span>
+          <input id="productPrice" type="number" required min="0" step="0.01" placeholder="100" />
+        </label>
+        <label>
+          <span>Category</span>
+          <select id="productCategory" required>
+            <option value="Electronics">Electronics</option>
+            <option value="Clothes">Clothes</option>
+            <option value="Food">Food</option>
+            <option value="Vehicles">Vehicles</option>
+            <option value="Home">Home</option>
+            <option value="Beauty">Beauty</option>
+          </select>
+        </label>
+        <label class="full-width">
+          <span>Description</span>
+          <textarea id="productDescription" rows="4" required placeholder="Describe your item..."></textarea>
+        </label>
+        <label>
+          <span>Seller Contact</span>
+          <input id="productContact" type="text" required placeholder="Telegram or phone" />
+        </label>
+        <label class="full-width">
+          <span>Upload Image</span>
+          <input id="productImage" type="file" accept="image/*" />
+        </label>
+        <div class="image-preview" id="imagePreview">Image preview</div>
+        <button type="submit" class="primary full-width">Save Product</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="detailModal">
+    <div class="modal-card">
+      <button class="drawer-close" id="closeModal">×</button>
+      <div class="modal-content">
+        <img id="detailImage" src="" alt="Product Image" />
+        <div>
+          <h2 id="detailTitle">Product Title</h2>
+          <p class="meta" id="detailCategory">Category</p>
+          <p class="price" id="detailPrice">$0.00</p>
+          <p id="detailDescription">Product description goes here.</p>
+          <div class="seller-card">
+            <p><strong>Seller:</strong> <span id="detailSeller">Telegram</span></p>
+            <div class="contact-buttons modal-actions">
+              <a id="detailTelegram" href="#" target="_blank" class="pill ghost">Telegram</a>
+              <a id="detailFacebook" href="https://web.facebook.com/mrrpeach.yalliios.58/" target="_blank" class="pill ghost">Facebook</a>
+              <button class="pill ghost">Call (UI only)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer" id="authDrawer">
+    <div class="drawer-card">
+      <button class="drawer-close" id="closeAuth">×</button>
+      <div class="auth-tabs">
+        <button id="loginTab" class="tab active">Login</button>
+        <button id="registerTab" class="tab">Register</button>
+      </div>
+      <form id="authForm" class="form-grid">
+        <label>
+          <span>Email</span>
+          <input id="authEmail" type="email" required placeholder="example@mail.com" />
+        </label>
+        <label>
+          <span>Password</span>
+          <input id="authPassword" type="password" required placeholder="••••••••" />
+        </label>
+        <label id="nameField" class="hidden">
+          <span>Full Name</span>
+          <input id="authName" type="text" placeholder="Your name" />
+        </label>
+        <button type="submit" class="primary full-width" id="authSubmit">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <section class="admin-panel hidden" id="adminPanel">
+    <div class="admin-card">
+      <div class="admin-header">
+        <div>
+          <p class="eyebrow">Admin</p>
+          <h2>Dashboard</h2>
+          <p class="small-text">View and manage all stored products</p>
+        </div>
+        <button id="closeAdmin" class="pill ghost">Back to Marketplace</button>
+      </div>
+      <div class="admin-stats" id="adminStats"></div>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Seller</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
